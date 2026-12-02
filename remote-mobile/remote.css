@@ -1,0 +1,127 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+    font-family: Arial, sans-serif;
+
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Red header */
+
+header {
+    background-color: #ff0000;
+    height: 10%;
+}
+
+/* Main black section */
+
+main {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 9vh;
+    padding-bottom: 10vh;
+}
+
+/* Volume controls */
+
+.volume-controls {
+    width: 66%;
+    max-width: 500px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4vh;
+}
+
+.volume-controls button {
+    background-color: white;
+    color: black;
+
+    width: 100%;
+    height: 10vh;
+
+    font-size: 40px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Playback controls */
+
+.playback-controls {
+    width: 80%;
+    max-width: 500px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.playback-controls button {
+    background: none;
+    color: white;
+
+    border: none;
+    font-size: clamp(40px, 14vw, 100px);
+    cursor: pointer;
+}
+
+/* Circular play/pause button */
+
+#play-pause {
+    background-color: white;
+    color: black;
+
+    width: clamp(75px, 24vw, 180px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    font-size: clamp(30px, 9vw, 65px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* White footer */
+
+footer {
+    background-color: white;
+    height: 16%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer img {
+    height: 80%;
+    max-width: 90%;
+    object-fit: contain;
+}
+
+/* Button press animation */
+
+button {
+    transition: transform 0.1s, opacity 0.1s;
+    touch-action: manipulation;
+}
+
+button:active {
+    transform: scale(0.93);
+    opacity: 0.7;
+}
