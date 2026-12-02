@@ -1,5 +1,37 @@
-<html>
-  <body>
-    <h1>Hello Extensions</h1>
-  </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YM Remote</title>
+  <style>
+    body {
+      font: 15px system-ui, sans-serif;
+      width: 280px;
+      margin: 16px;
+    }
+    h1 { font-size: 20px; }
+    canvas { display: block; max-width: 100%; margin: 8px auto; }
+    canvas[hidden] { display: none; }
+    button { margin: 4px 4px 4px 0; }
+  </style>
+</head>
+<body>
+  <h1>YM Remote</h1>
+
+  <label>
+    <input id="enabled" type="checkbox" role="switch" disabled>
+    Phone control
+  </label>
+
+  <p>When enabled, playback commands and play/pause status pass through the YM Remote relay.</p>
+  <p id="status" role="status">Loading…</p>
+  <canvas id="qr" role="img" aria-label="Phone pairing QR code" hidden></canvas>
+
+  <button id="new-code" type="button" disabled>New QR code</button>
+  <button id="forget" type="button" disabled>Forget paired phones</button>
+
+  <script src="qrcode.js"></script>
+  <script src="token-id-generator.js"></script>
+</body>
 </html>

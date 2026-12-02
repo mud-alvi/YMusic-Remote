@@ -68,21 +68,12 @@ function handle(msg) {
       setVolume(Math.max(getVolume(), 50));
       break;
   }
-  setTimeout(sendStatus, 300);
 }
 
-function sendStatus() {
-  const title = $("ytmusic-player-bar .title")?.textContent?.trim() || "";
-  const artist = $("ytmusic-player-bar .byline")?.textContent?.trim() || "";
-  chrome.runtime
-    .sendMessage({ type: "status", title, artist, playing: isPlaying(), volume: getVolume() })
-    .catch(() => {});
-}
-
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg && msg.cmd) handle(msg);
+chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
+  if (msg?.type === "remote-status") {
+    reply({ available: Boolean(getVideo()), playing: isPlaying() });
+    return;
+  }
+  if (msg?.cmd) handle(msg);
 });
-
-// Report status periodically so the phone stays in sync
-setInterval(sendStatus, 2000);
-sendStatus();

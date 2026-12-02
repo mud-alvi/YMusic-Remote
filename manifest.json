@@ -1,8 +1,9 @@
 {
   "name": "YMusic Remote",
   "description": "Control YouTube Music in this browser from your phone.",
-  "version": "1.0",
+  "version": "1.1.0",
   "manifest_version": 3,
+  "minimum_chrome_version": "120",
   "icons": {
     "128": "images/logo.png"
   },
@@ -10,7 +11,7 @@
     "default_popup": "popup/hello.html",
     "default_icon": "images/logo.png"
   },
-  "permissions": ["storage", "tabs", "alarms"],
+  "permissions": ["storage", "alarms"],
   "host_permissions": ["https://music.youtube.com/*"],
   "background": {
     "service_worker": "scripts/background.js"

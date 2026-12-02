@@ -17,12 +17,19 @@ body {
 }
 
 /* Red header */
-
 header {
-    background-color: #ff0000;
-    height: 10%;
+    display: grid;
+    place-items: center;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    color: white;
+    text-align: center;
 }
 
+main button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
 /* Main black section */
 
 main {
