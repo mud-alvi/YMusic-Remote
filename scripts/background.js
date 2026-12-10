@@ -1,4 +1,4 @@
-const RELAY_ORIGIN = "https://YOUR-SERVICE.onrender.com";
+const RELAY_ORIGIN = "https://ymusic-remote.onrender.com/";
 const MUSIC_URL = "https://music.youtube.com/*";
 const RETRY_ALARM = "remote-reconnect";
 const COMMANDS = new Set(["toggle", "next", "prev", "volup", "voldown"]);
