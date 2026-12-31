@@ -31,7 +31,7 @@ function show(message, canControl = false) {
   status.textContent = message;
   available = canControl;
   volume.disabled = !canControl;
-  if (!canControl) resetVolume();
+  if (!canControl) stopVolume();
   for (const id of Object.keys(buttons)) {
     document.getElementById(id).disabled = !canControl;
   }
@@ -102,49 +102,64 @@ for (const [id, cmd] of Object.entries(buttons)) {
   document.getElementById(id).onclick = () => sendCommand(cmd);
 }
 
-// The relay accepts relative steps only. Pace fast swipes below its message limit.
-let position = 0;
-let pendingSteps = 0;
+// The player accepts 10% steps and doesn't report a starting level.
+const volumeKey = storageKey + "-volume-" + credentials?.room;
+let target = 50;
+let estimated = 0;
+let stepsToZero = 10;
 let stepTimer;
 let wheelTimer;
 let wheelDelta = 0;
 
-function sendStep() {
-  if (!pendingSteps) {
-    stepTimer = null;
-    return;
-  }
-  sendCommand(pendingSteps > 0 ? "volup" : "voldown");
-  pendingSteps -= Math.sign(pendingSteps);
-  stepTimer = setTimeout(sendStep, 60);
+function displayVolume() {
+  volume.value = String(target);
+  volume.style.setProperty("--level", target + "%");
+  volume.setAttribute("aria-valuetext", target + "%");
 }
 
-function adjustVolume(steps) {
-  if (!available || !steps) return;
-  pendingSteps = Math.max(-10, Math.min(10, pendingSteps + steps));
+try {
+  const saved = localStorage.getItem(volumeKey);
+  if (saved !== null && /^(100|[1-9]0|0)$/.test(saved)) target = Number(saved);
+} catch {
+  // Keep the position in memory when storage is unavailable.
+}
+displayVolume();
+
+function stopVolume() {
+  clearTimeout(stepTimer);
+  stepTimer = null;
+  estimated = 0;
+  stepsToZero = 10;
+  wheelDelta = 0;
+}
+
+function sendStep() {
+  stepTimer = null;
+  if (!available || socket?.readyState !== WebSocket.OPEN) return;
+
+  // Count down from the highest possible starting point to establish zero.
+  if (stepsToZero > 0) {
+    sendCommand("voldown");
+    stepsToZero--;
+  } else if (estimated !== target) {
+    const up = target > estimated;
+    sendCommand(up ? "volup" : "voldown");
+    estimated += up ? 10 : -10;
+  } else {
+    return;
+  }
+  stepTimer = setTimeout(sendStep, 55);
+}
+
+function adjustVolume() {
+  if (!available) return;
+  target = volume.valueAsNumber;
+  displayVolume();
+  try { localStorage.setItem(volumeKey, String(target)); } catch {}
   if (!stepTimer) sendStep();
 }
 
-function resetVolume() {
-  position = 0;
-  volume.value = "0";
-  volume.setAttribute("aria-valuetext", "Centered");
-  if (!available) {
-    pendingSteps = 0;
-    wheelDelta = 0;
-  }
-}
-
-volume.addEventListener("input", () => {
-  const next = volume.valueAsNumber;
-  adjustVolume(next - position);
-  position = next;
-  volume.setAttribute("aria-valuetext", next + " steps from center");
-});
-volume.addEventListener("change", resetVolume);
-volume.addEventListener("pointercancel", resetVolume);
-volume.addEventListener("blur", resetVolume);
-
+volume.addEventListener("input", adjustVolume);
 volume.parentElement.addEventListener("wheel", event => {
   if (!available || event.ctrlKey || !event.deltaY || volume.matches(":active")) return;
   event.preventDefault();
@@ -152,15 +167,11 @@ volume.parentElement.addEventListener("wheel", event => {
   if (wheelDelta * event.deltaY < 0) wheelDelta = 0;
   wheelDelta += event.deltaMode ? Math.sign(event.deltaY) * 80 : event.deltaY;
   if (Math.abs(wheelDelta) >= 80) {
-    const direction = -Math.sign(wheelDelta);
-    adjustVolume(direction);
-    volume.value = String(direction);
+    volume.value = String(target - Math.sign(wheelDelta) * 10);
+    if (volume.valueAsNumber !== target) adjustVolume();
     wheelDelta = 0;
   }
-  wheelTimer = setTimeout(() => {
-    wheelDelta = 0;
-    if (!volume.matches(":active")) resetVolume();
-  }, 180);
+  wheelTimer = setTimeout(() => { wheelDelta = 0; }, 180);
 }, { passive: false });
 
 connect();

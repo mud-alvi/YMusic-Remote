@@ -94,7 +94,7 @@ button:disabled, .volume-controls:has(:disabled) { opacity: .46; cursor: default
   min-width: 0;
   margin: 0;
   height: 48px;
-  background: linear-gradient(#777, #777) center / 100% 4px no-repeat;
+  background: linear-gradient(to right, #ff2345 var(--level, 50%), #777 var(--level, 50%)) center / 100% 4px no-repeat;
   cursor: ew-resize;
   touch-action: none;
 }
