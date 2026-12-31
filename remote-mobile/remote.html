@@ -1,58 +1,37 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>YM Remote</title>
-    <link rel="stylesheet" href="remote.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YM Remote</title>
+  <link rel="stylesheet" href="remote.css">
 </head>
-
 <body>
-
-    <header>
-        <p id="connection-status" role="status">Scan the QR code from the Chrome extension.</p>
-    </header>
-
-    <main>
-
-        <div class="volume-controls">
-
-            <button id="volume-up" aria-label="Volume up">
-                V+
-            </button>
-
-            <button id="volume-down" aria-label="Volume down">
-                V−
-            </button>
-
-        </div>
-
-        <div class="playback-controls">
-
-            <button id="previous" aria-label="Previous track">
-                ◀
-            </button>
-
-            <button id="play-pause" aria-label="Play or pause">
-                ❚❚
-            </button>
-
-            <button id="next" aria-label="Next track">
-                ▶
-            </button>
-
-        </div>
-
-    </main>
-
-    <footer>
-        <img src="../images/logo.png" alt="YM Remote Logo">
-    </footer>
-
-    <script src="remote.js"></script>
-
+  <header><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff2345"/><path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M8 14v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg><h1>YM Remote</h1></header>
+  <main>
+    <div class="record" aria-hidden="true"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#ff2345"/><path stroke="white" stroke-width="2.6" stroke-linecap="round" d="M8 14v4m4-8v12m4-15v18m4-13v8m4-6v4"/></svg></div>
+    <p id="connection-status" role="status">Scan the QR code from the Chrome extension.</p>
+    <div class="playback-controls">
+      <button id="previous" aria-label="Previous track" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zm14 0L9 12l10 7z"/></svg>
+      </button>
+      <button id="play-pause" aria-label="Play" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="play" d="M7 4v16l13-8z"/>
+          <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/>
+        </svg>
+      </button>
+      <button id="next" aria-label="Next track" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM5 5l10 7-10 7z"/></svg>
+      </button>
+    </div>
+    <label class="volume-controls">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zm12-1a5 5 0 0 1 0 8z"/></svg>
+      <input id="volume" aria-label="Volume adjustment" aria-describedby="hint" type="range" min="-10" max="10" value="0" aria-valuetext="Centered" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3zm12-1a5 5 0 0 1 0 8z"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16 4a9 9 0 0 1 0 16"/></svg>
+    </label>
+    <p id="hint">Drag or scroll to adjust volume</p>
+  </main>
+  <script src="remote.js"></script>
 </body>
 </html>
